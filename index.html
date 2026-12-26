@@ -10,7 +10,7 @@
     <h1>simpleQRgen</h1>
     <input type="text" name="text" id="text" placeholder="Type or paste text here">
     <button onclick="gen()">Generate</button>
-    <div id="qr"></div><br>
+    <div id="qr"></div>
     <button onclick="download()">Download PNG</button>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script>
@@ -36,7 +36,7 @@
             ctx.drawImage(canvas, margin, margin);
 
             const link = document.createElement("a");
-            link.href = canvas.toDataURL("image/png");
+            link.href = smth.toDataURL("image/png");
             link.download = "qr.png";
             link.click();
         }

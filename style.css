@@ -1,10 +1,10 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap");
 
 :root {
-    --tlo: #2b35d8;
-    --karta: #ffffff;
-    --tusz: #0c0f3d;
-    --akcent: #d8ff4f;
+    --bg: #2b35d8;
+    --card: #ffffff;
+    --ink: #0c0f3d;
+    --accent: #d8ff4f;
 }
 
 div {
@@ -18,7 +18,7 @@ html {
     display: grid;
     place-items: center;
     padding: 16px;
-    background: var(--tlo);
+    background: var(--bg);
 }
 
 body {
@@ -28,14 +28,14 @@ body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 12px 8px;
-    background: var(--karta);
-    color: var(--tusz);
+    background: var(--card);
+    color: var(--ink);
     border-radius: 28px;
-    box-shadow: 10px 10px 0 var(--tusz);
+    box-shadow: 10px 10px 0 var(--ink);
     font-family: "Bricolage Grotesque", system-ui, sans-serif;
 }
 
-h1, #qr, button[onclick="pobierz()"] { grid-column: 1 / -1; }
+h1, #qr, button[onclick="download()"] { grid-column: 1 / -1; }
 
 h1 {
     margin: 0 0 12px;
@@ -48,37 +48,37 @@ h1 {
 input, button {
     font: inherit;
     padding: 14px 16px;
-    border: 2px solid var(--tusz);
+    border: 2px solid var(--ink);
     border-radius: 12px;
 }
 
 input { min-width: 0; }
 
 button {
-    background: var(--tusz);
+    background: var(--ink);
     color: #fff;
     cursor: pointer;
 }
 
-button:hover { background: var(--tlo); }
+button:hover { background: var(--bg); }
 
-button[onclick="pobierz()"] {
-    background: var(--akcent);
-    color: var(--tusz);
+button[onclick="download()"] {
+    background: var(--accent);
+    color: var(--ink);
     font-weight: 800;
 }
 
-button[onclick="pobierz()"]:hover { background: #fff; }
+button[onclick="download()"]:hover { background: #fff; }
 
 input:focus-visible, button:focus-visible {
-    outline: 3px solid var(--tlo);
+    outline: 3px solid var(--bg);
     outline-offset: 2px;
 }
 
 #qr {
     justify-self: center;
     padding: 20px;
-    border: 2px dashed var(--tusz);
+    border: 2px dashed var(--ink);
     border-radius: 16px;
 }
 
