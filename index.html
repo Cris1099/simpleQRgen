@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>simpleQRgen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>simpleQRgen</h1>
+    <input type="text" name="text" id="text" placeholder="Type or paste text here">
+    <button onclick="gen()">Generate</button>
+    <div id="qr"></div><br>
+    <button onclick="download()">Download PNG</button>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        function gen() {
+            const text = document.getElementById("text").value;
+            const qr = document.getElementById("qr");
+            qr.innerHTML = '';
+            if (text) new QRCode(qr, text);
+        }
+
+        function download() {
+            const canvas = document.querySelector('#qr canvas');
+            if (!canvas) return alert("First generate code");
+
+            const margin = 32;
+            const smth = document.createElement("canvas");
+            smth.width = canvas.width + 2 * margin;
+            smth.height = canvas.height + 2 * margin;
+
+            const ctx = smth.getContext("2d");
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(0, 0, smth.width, smth.height);
+            ctx.drawImage(canvas, margin, margin);
+
+            const link = document.createElement("a");
+            link.href = canvas.toDataURL("image/png");
+            link.download = "qr.png";
+            link.click();
+        }
+    </script>
+</body>
+</html>

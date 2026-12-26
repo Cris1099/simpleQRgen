@@ -1,0 +1,87 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap");
+
+:root {
+    --tlo: #2b35d8;
+    --karta: #ffffff;
+    --tusz: #0c0f3d;
+    --akcent: #d8ff4f;
+}
+
+div {
+    margin-top: 20px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    min-height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: var(--tlo);
+}
+
+body {
+    width: min(100%, 440px);
+    margin: 0;
+    padding: 32px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 8px;
+    background: var(--karta);
+    color: var(--tusz);
+    border-radius: 28px;
+    box-shadow: 10px 10px 0 var(--tusz);
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+h1, #qr, button[onclick="pobierz()"] { grid-column: 1 / -1; }
+
+h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2rem, 10vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+input, button {
+    font: inherit;
+    padding: 14px 16px;
+    border: 2px solid var(--tusz);
+    border-radius: 12px;
+}
+
+input { min-width: 0; }
+
+button {
+    background: var(--tusz);
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover { background: var(--tlo); }
+
+button[onclick="pobierz()"] {
+    background: var(--akcent);
+    color: var(--tusz);
+    font-weight: 800;
+}
+
+button[onclick="pobierz()"]:hover { background: #fff; }
+
+input:focus-visible, button:focus-visible {
+    outline: 3px solid var(--tlo);
+    outline-offset: 2px;
+}
+
+#qr {
+    justify-self: center;
+    padding: 20px;
+    border: 2px dashed var(--tusz);
+    border-radius: 16px;
+}
+
+#qr:empty { display: none; }
+
+#qr img, #qr canvas { max-width: 100%; height: auto; }
