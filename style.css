@@ -82,6 +82,8 @@ input:focus-visible, button:focus-visible {
     border-radius: 16px;
 }
 
+footer { grid-column: 1 / -1; text-align: center; }
+
 #qr:empty { display: none; }
 
 #qr img, #qr canvas { max-width: 100%; height: auto; }
